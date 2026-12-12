@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JU Transport - Login & Signup</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="auth-container">
+      <!-- Hero Section -->
+      <div class="hero-section">
+        <div class="hero-content">
+          <h1>JU Transport Portal</h1>
+          <p>Jahangirnagar University Bus Management System</p>
+          <div class="bus-illustration">
+            <div class="bus">
+              <div class="bus-body"></div>
+              <div class="bus-window"></div>
+              <div class="bus-wheel left-wheel"></div>
+              <div class="bus-wheel right-wheel"></div>
+            </div>
+          </div>
+          <p class="routes-info">
+            🚌 Routes: Uttara | Mirpur | Bangobazar | Chandra
+          </p>
+        </div>
+      </div>
+
+      <!-- Auth Forms Section -->
+      <div class="forms-container">
+        <!-- Tab Navigation -->
+        <div class="auth-tabs">
+          <button class="tab-btn active" onclick="switchTab('login')">
+            Login
+          </button>
+          <button class="tab-btn" onclick="switchTab('signup')">Signup</button>
+        </div>
+
+        <!-- Login Form -->
+        <div id="loginForm" class="auth-form active">
+          <h2>Login</h2>
+          <form onsubmit="loginUser(event)">
+            <div class="form-group">
+              <label for="loginEmail">Email</label>
+              <input
+                type="email"
+                id="loginEmail"
+                placeholder="your.email@juniv.edu"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="loginPassword">Password</label>
+              <input
+                type="password"
+                id="loginPassword"
+                placeholder="Enter your password"
+                required
+              />
+            </div>
+            <button type="submit" class="btn-login">Login</button>
+          </form>
+          <p id="loginMessage"></p>
+        </div>
+
+        <!-- Signup Form -->
+        <div id="signupForm" class="auth-form">
+          <h2>Create Student Account</h2>
+          <form onsubmit="signupUser(event)">
+            <div class="form-group">
+              <label for="signupEmail">Email</label>
+              <input
+                type="email"
+                id="signupEmail"
+                placeholder="your.email@juniv.edu"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="signupPassword">Password</label>
+              <input
+                type="password"
+                id="signupPassword"
+                placeholder="Enter a strong password"
+                required
+              />
+            </div>
+            <button type="submit" class="btn-signup">Create Account</button>
+          </form>
+          <p id="signupMessage"></p>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
