@@ -2,6 +2,8 @@
 
 A FastAPI + MySQL web app for Jahangirnagar University transport. Students can see buses moving on a live map, search routes, check driver contacts, read notices and send complaints. Drivers share their bus's GPS position straight from their phone browser, so no app install is needed.
 
+<!-- DEMO: drag your demo.gif onto this line in GitHub's editor -->
+
 ## Features
 
 - **Live bus map:** drivers share GPS from their phone and students watch the buses move on a Leaflet map that updates every 4 seconds
@@ -74,6 +76,18 @@ ngrok http 8000
 Open the `https://…` link on the phone, log in as a driver and tap **Start sharing location**. Then log in as a student on your laptop and open **Live Map**.
 
 > Keep the driver page open with the screen on. Mobile browsers pause GPS when the page is in the background.
+
+## Demo without a phone
+
+`simulate_bus.py` drives buses along real routes (Uttara and Mirpur to the JU campus) through the same API the driver's phone uses, so you can show the live map on one laptop:
+
+```bash
+python simulate_bus.py                      # Uttara + Mirpur buses
+python simulate_bus.py --buses uttara       # one bus
+python simulate_bus.py --loop --step 80     # slower, repeats the route
+```
+
+Log in as a student, open **Live Map** and watch the buses move. Press `Ctrl+C` and they disappear from the map.
 
 ## API overview
 
